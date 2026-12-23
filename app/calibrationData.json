@@ -1,0 +1,3909 @@
+{
+  "meta": {
+    "title": "Overconfidence and Calibration in Medical VQA",
+    "authors": "Ji Young Byun, Young-Jin Park, Jean-Philippe Corbeil, Asma Ben Abacha",
+    "venue": "COLM 2026 accepted (arXiv:2604.02543v2)",
+    "paperUrl": "https://arxiv.org/abs/2604.02543",
+    "codeUrl": "https://github.com/JiyoungByun/medvlm",
+    "paperLicense": "arXiv non-exclusive distribution license",
+    "codeLicense": "MIT License",
+    "projectUrl": "https://jiyoungbyun.github.io/vlm-hac/",
+    "totalImages": 799,
+    "totalQA": 2012,
+    "closedQA": 670,
+    "openQA": 1342
+  },
+  "datasets": [
+    {
+      "id": "slake",
+      "name": "SLAKE-EN",
+      "images": 96,
+      "open": 706,
+      "closed": 355,
+      "total": 1061,
+      "split": "unlocked"
+    },
+    {
+      "id": "vqamed",
+      "name": "VQA-Med-2019",
+      "images": 500,
+      "open": 436,
+      "closed": 64,
+      "total": 500,
+      "split": "unlocked"
+    },
+    {
+      "id": "vqarad",
+      "name": "VQA-RAD",
+      "images": 203,
+      "open": 200,
+      "closed": 251,
+      "total": 451,
+      "split": "locked_test"
+    }
+  ],
+  "models": [
+    {
+      "name": "Qwen3-VL-2B",
+      "family": "Qwen3-VL",
+      "sizeB": 2
+    },
+    {
+      "name": "Qwen3-VL-8B",
+      "family": "Qwen3-VL",
+      "sizeB": 8
+    },
+    {
+      "name": "Qwen3-VL-32B",
+      "family": "Qwen3-VL",
+      "sizeB": 32
+    },
+    {
+      "name": "InternVL3-2B",
+      "family": "InternVL3",
+      "sizeB": 2
+    },
+    {
+      "name": "InternVL3-8B",
+      "family": "InternVL3",
+      "sizeB": 8
+    },
+    {
+      "name": "InternVL3-38B",
+      "family": "InternVL3",
+      "sizeB": 38
+    },
+    {
+      "name": "LLaVA-NeXT-7B",
+      "family": "LLaVA-NeXT",
+      "sizeB": 7
+    },
+    {
+      "name": "LLaVA-NeXT-34B",
+      "family": "LLaVA-NeXT",
+      "sizeB": 34
+    }
+  ],
+  "scaleResults": {
+    "pooled": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.74,
+        "conf": 0.964,
+        "gap": 0.224,
+        "ece": 0.235,
+        "ace": 0.224,
+        "auroc": 0.586
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.766,
+        "conf": 0.98,
+        "gap": 0.214,
+        "ece": 0.219,
+        "ace": 0.214,
+        "auroc": 0.551
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.779,
+        "conf": 0.991,
+        "gap": 0.212,
+        "ece": 0.219,
+        "ace": 0.212,
+        "auroc": 0.521
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "acc": 0.696,
+        "conf": 0.857,
+        "gap": 0.162,
+        "ece": 0.181,
+        "ace": 0.194,
+        "auroc": 0.693
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "acc": 0.782,
+        "conf": 0.91,
+        "gap": 0.128,
+        "ece": 0.151,
+        "ace": 0.152,
+        "auroc": 0.663
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "acc": 0.775,
+        "conf": 0.842,
+        "gap": 0.067,
+        "ece": 0.106,
+        "ace": 0.122,
+        "auroc": 0.662
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.624,
+        "conf": 0.73,
+        "gap": 0.106,
+        "ece": 0.122,
+        "ace": 0.165,
+        "auroc": 0.598
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.615,
+        "conf": 0.803,
+        "gap": 0.188,
+        "ece": 0.2,
+        "ace": 0.212,
+        "auroc": 0.618
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.472,
+        "conf": 0.808,
+        "gap": 0.335,
+        "ece": 0.356,
+        "ace": 0.345,
+        "auroc": 0.695
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.525,
+        "conf": 0.925,
+        "gap": 0.4,
+        "ece": 0.401,
+        "ace": 0.4,
+        "auroc": 0.643
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.586,
+        "conf": 0.936,
+        "gap": 0.349,
+        "ece": 0.351,
+        "ace": 0.349,
+        "auroc": 0.641
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "acc": 0.484,
+        "conf": 0.732,
+        "gap": 0.249,
+        "ece": 0.25,
+        "ace": 0.249,
+        "auroc": 0.782
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "acc": 0.537,
+        "conf": 0.761,
+        "gap": 0.225,
+        "ece": 0.23,
+        "ace": 0.228,
+        "auroc": 0.764
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "acc": 0.436,
+        "conf": 0.73,
+        "gap": 0.294,
+        "ece": 0.294,
+        "ace": 0.294,
+        "auroc": 0.74
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.339,
+        "conf": 0.595,
+        "gap": 0.256,
+        "ece": 0.259,
+        "ace": 0.256,
+        "auroc": 0.706
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.354,
+        "conf": 0.708,
+        "gap": 0.354,
+        "ece": 0.355,
+        "ace": 0.36,
+        "auroc": 0.645
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.562,
+        "conf": 0.86,
+        "gap": 0.298,
+        "ece": 0.316,
+        "ace": 0.305,
+        "auroc": 0.658
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.605,
+        "conf": 0.943,
+        "gap": 0.338,
+        "ece": 0.34,
+        "ace": 0.338,
+        "auroc": 0.612
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.651,
+        "conf": 0.954,
+        "gap": 0.304,
+        "ece": 0.307,
+        "ace": 0.303,
+        "auroc": 0.601
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-2B",
+        "acc": 0.554,
+        "conf": 0.774,
+        "gap": 0.22,
+        "ece": 0.227,
+        "ace": 0.231,
+        "auroc": 0.752
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-8B",
+        "acc": 0.618,
+        "conf": 0.811,
+        "gap": 0.192,
+        "ece": 0.204,
+        "ace": 0.202,
+        "auroc": 0.73
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-38B",
+        "acc": 0.549,
+        "conf": 0.767,
+        "gap": 0.218,
+        "ece": 0.231,
+        "ace": 0.237,
+        "auroc": 0.714
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.434,
+        "conf": 0.64,
+        "gap": 0.206,
+        "ece": 0.213,
+        "ace": 0.226,
+        "auroc": 0.67
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.472,
+        "conf": 0.751,
+        "gap": 0.279,
+        "ece": 0.285,
+        "ace": 0.293,
+        "auroc": 0.632
+      }
+    ],
+    "vqarad": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.689,
+        "conf": 0.949,
+        "gap": 0.26,
+        "ece": 0.288,
+        "ace": 0.281,
+        "auroc": 0.56
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.741,
+        "conf": 0.974,
+        "gap": 0.233,
+        "ece": 0.247,
+        "ace": 0.24,
+        "auroc": 0.537
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.765,
+        "conf": 0.975,
+        "gap": 0.21,
+        "ece": 0.23,
+        "ace": 0.213,
+        "auroc": 0.551
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "acc": 0.633,
+        "conf": 0.837,
+        "gap": 0.204,
+        "ece": 0.232,
+        "ace": 0.242,
+        "auroc": 0.687
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "acc": 0.757,
+        "conf": 0.887,
+        "gap": 0.13,
+        "ece": 0.188,
+        "ace": 0.194,
+        "auroc": 0.616
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "acc": 0.745,
+        "conf": 0.798,
+        "gap": 0.053,
+        "ece": 0.124,
+        "ace": 0.171,
+        "auroc": 0.666
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.606,
+        "conf": 0.705,
+        "gap": 0.099,
+        "ece": 0.133,
+        "ace": 0.229,
+        "auroc": 0.618
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.558,
+        "conf": 0.737,
+        "gap": 0.179,
+        "ece": 0.212,
+        "ace": 0.261,
+        "auroc": 0.625
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.4,
+        "conf": 0.758,
+        "gap": 0.358,
+        "ece": 0.43,
+        "ace": 0.401,
+        "auroc": 0.666
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.44,
+        "conf": 0.892,
+        "gap": 0.452,
+        "ece": 0.468,
+        "ace": 0.453,
+        "auroc": 0.675
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.515,
+        "conf": 0.974,
+        "gap": 0.459,
+        "ece": 0.465,
+        "ace": 0.459,
+        "auroc": 0.577
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "acc": 0.415,
+        "conf": 0.676,
+        "gap": 0.261,
+        "ece": 0.3,
+        "ace": 0.319,
+        "auroc": 0.727
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "acc": 0.43,
+        "conf": 0.738,
+        "gap": 0.308,
+        "ece": 0.35,
+        "ace": 0.361,
+        "auroc": 0.654
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "acc": 0.45,
+        "conf": 0.68,
+        "gap": 0.23,
+        "ece": 0.279,
+        "ace": 0.261,
+        "auroc": 0.769
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.315,
+        "conf": 0.534,
+        "gap": 0.219,
+        "ece": 0.297,
+        "ace": 0.305,
+        "auroc": 0.745
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.354,
+        "conf": 0.674,
+        "gap": 0.32,
+        "ece": 0.342,
+        "ace": 0.343,
+        "auroc": 0.713
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.561,
+        "conf": 0.864,
+        "gap": 0.303,
+        "ece": 0.351,
+        "ace": 0.334,
+        "auroc": 0.606
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.608,
+        "conf": 0.937,
+        "gap": 0.33,
+        "ece": 0.344,
+        "ace": 0.334,
+        "auroc": 0.598
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.654,
+        "conf": 0.975,
+        "gap": 0.32,
+        "ece": 0.333,
+        "ace": 0.321,
+        "auroc": 0.563
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-2B",
+        "acc": 0.537,
+        "conf": 0.766,
+        "gap": 0.229,
+        "ece": 0.262,
+        "ace": 0.276,
+        "auroc": 0.705
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-8B",
+        "acc": 0.612,
+        "conf": 0.821,
+        "gap": 0.209,
+        "ece": 0.259,
+        "ace": 0.267,
+        "auroc": 0.633
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-38B",
+        "acc": 0.614,
+        "conf": 0.746,
+        "gap": 0.132,
+        "ece": 0.192,
+        "ace": 0.211,
+        "auroc": 0.711
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.477,
+        "conf": 0.629,
+        "gap": 0.152,
+        "ece": 0.205,
+        "ace": 0.263,
+        "auroc": 0.674
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.516,
+        "conf": 0.724,
+        "gap": 0.208,
+        "ece": 0.239,
+        "ace": 0.278,
+        "auroc": 0.643
+      }
+    ],
+    "slake": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.786,
+        "conf": 0.974,
+        "gap": 0.188,
+        "ece": 0.199,
+        "ace": 0.189,
+        "auroc": 0.607
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.786,
+        "conf": 0.984,
+        "gap": 0.198,
+        "ece": 0.206,
+        "ace": 0.198,
+        "auroc": 0.56
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.803,
+        "conf": 1.0,
+        "gap": 0.197,
+        "ece": 0.197,
+        "ace": 0.197,
+        "auroc": 0.5
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "acc": 0.738,
+        "conf": 0.87,
+        "gap": 0.132,
+        "ece": 0.175,
+        "ace": 0.181,
+        "auroc": 0.686
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "acc": 0.8,
+        "conf": 0.927,
+        "gap": 0.127,
+        "ece": 0.158,
+        "ace": 0.152,
+        "auroc": 0.674
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "acc": 0.825,
+        "conf": 0.871,
+        "gap": 0.046,
+        "ece": 0.107,
+        "ace": 0.12,
+        "auroc": 0.695
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.645,
+        "conf": 0.736,
+        "gap": 0.091,
+        "ece": 0.132,
+        "ace": 0.186,
+        "auroc": 0.6
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.656,
+        "conf": 0.845,
+        "gap": 0.188,
+        "ece": 0.202,
+        "ace": 0.217,
+        "auroc": 0.602
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.582,
+        "conf": 0.84,
+        "gap": 0.258,
+        "ece": 0.298,
+        "ace": 0.28,
+        "auroc": 0.69
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.619,
+        "conf": 0.95,
+        "gap": 0.331,
+        "ece": 0.339,
+        "ace": 0.331,
+        "auroc": 0.609
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.694,
+        "conf": 0.959,
+        "gap": 0.265,
+        "ece": 0.272,
+        "ace": 0.265,
+        "auroc": 0.608
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "acc": 0.605,
+        "conf": 0.825,
+        "gap": 0.22,
+        "ece": 0.23,
+        "ace": 0.232,
+        "auroc": 0.732
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "acc": 0.64,
+        "conf": 0.856,
+        "gap": 0.216,
+        "ece": 0.229,
+        "ace": 0.22,
+        "auroc": 0.733
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "acc": 0.593,
+        "conf": 0.813,
+        "gap": 0.22,
+        "ece": 0.238,
+        "ace": 0.228,
+        "auroc": 0.673
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.404,
+        "conf": 0.636,
+        "gap": 0.233,
+        "ece": 0.25,
+        "ace": 0.25,
+        "auroc": 0.726
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.487,
+        "conf": 0.744,
+        "gap": 0.257,
+        "ece": 0.289,
+        "ace": 0.299,
+        "auroc": 0.659
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.65,
+        "conf": 0.885,
+        "gap": 0.235,
+        "ece": 0.265,
+        "ace": 0.25,
+        "auroc": 0.662
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.675,
+        "conf": 0.962,
+        "gap": 0.287,
+        "ece": 0.294,
+        "ace": 0.287,
+        "auroc": 0.593
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.73,
+        "conf": 0.973,
+        "gap": 0.242,
+        "ece": 0.247,
+        "ace": 0.242,
+        "auroc": 0.572
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-2B",
+        "acc": 0.649,
+        "conf": 0.84,
+        "gap": 0.191,
+        "ece": 0.212,
+        "ace": 0.215,
+        "auroc": 0.717
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-8B",
+        "acc": 0.694,
+        "conf": 0.88,
+        "gap": 0.186,
+        "ece": 0.205,
+        "ace": 0.198,
+        "auroc": 0.713
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-38B",
+        "acc": 0.671,
+        "conf": 0.833,
+        "gap": 0.162,
+        "ece": 0.194,
+        "ace": 0.192,
+        "auroc": 0.68
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.484,
+        "conf": 0.67,
+        "gap": 0.185,
+        "ece": 0.21,
+        "ace": 0.229,
+        "auroc": 0.684
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.577,
+        "conf": 0.798,
+        "gap": 0.22,
+        "ece": 0.242,
+        "ace": 0.255,
+        "auroc": 0.629
+      }
+    ],
+    "vqamed": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.688,
+        "conf": 0.973,
+        "gap": 0.285,
+        "ece": 0.286,
+        "ace": 0.286,
+        "auroc": 0.567
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.75,
+        "conf": 0.98,
+        "gap": 0.23,
+        "ece": 0.242,
+        "ace": 0.242,
+        "auroc": 0.549
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.703,
+        "conf": 1.0,
+        "gap": 0.297,
+        "ece": 0.296,
+        "ace": 0.296,
+        "auroc": 0.5
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "acc": 0.703,
+        "conf": 0.866,
+        "gap": 0.162,
+        "ece": 0.21,
+        "ace": 0.199,
+        "auroc": 0.739
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "acc": 0.781,
+        "conf": 0.905,
+        "gap": 0.124,
+        "ece": 0.163,
+        "ace": 0.179,
+        "auroc": 0.762
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "acc": 0.609,
+        "conf": 0.848,
+        "gap": 0.239,
+        "ece": 0.338,
+        "ace": 0.312,
+        "auroc": 0.463
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.578,
+        "conf": 0.795,
+        "gap": 0.217,
+        "ece": 0.258,
+        "ace": 0.286,
+        "auroc": 0.556
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.609,
+        "conf": 0.835,
+        "gap": 0.225,
+        "ece": 0.291,
+        "ace": 0.283,
+        "auroc": 0.569
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.328,
+        "conf": 0.777,
+        "gap": 0.449,
+        "ece": 0.461,
+        "ace": 0.45,
+        "auroc": 0.704
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.413,
+        "conf": 0.899,
+        "gap": 0.486,
+        "ece": 0.488,
+        "ace": 0.486,
+        "auroc": 0.657
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.445,
+        "conf": 0.881,
+        "gap": 0.436,
+        "ece": 0.441,
+        "ace": 0.436,
+        "auroc": 0.704
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "acc": 0.319,
+        "conf": 0.608,
+        "gap": 0.29,
+        "ece": 0.294,
+        "ace": 0.292,
+        "auroc": 0.812
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "acc": 0.417,
+        "conf": 0.619,
+        "gap": 0.201,
+        "ece": 0.212,
+        "ace": 0.226,
+        "auroc": 0.801
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "acc": 0.174,
+        "conf": 0.618,
+        "gap": 0.443,
+        "ece": 0.444,
+        "ace": 0.443,
+        "auroc": 0.68
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.245,
+        "conf": 0.557,
+        "gap": 0.311,
+        "ece": 0.323,
+        "ace": 0.32,
+        "auroc": 0.625
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.259,
+        "conf": 0.688,
+        "gap": 0.429,
+        "ece": 0.436,
+        "ace": 0.433,
+        "auroc": 0.607
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-2B",
+        "acc": 0.374,
+        "conf": 0.802,
+        "gap": 0.428,
+        "ece": 0.438,
+        "ace": 0.429,
+        "auroc": 0.687
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-8B",
+        "acc": 0.456,
+        "conf": 0.909,
+        "gap": 0.453,
+        "ece": 0.457,
+        "ace": 0.455,
+        "auroc": 0.643
+      },
+      {
+        "type": "Overall",
+        "model": "Qwen3-VL-32B",
+        "acc": 0.478,
+        "conf": 0.896,
+        "gap": 0.418,
+        "ece": 0.422,
+        "ace": 0.418,
+        "auroc": 0.678
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-2B",
+        "acc": 0.368,
+        "conf": 0.641,
+        "gap": 0.273,
+        "ece": 0.283,
+        "ace": 0.28,
+        "auroc": 0.803
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-8B",
+        "acc": 0.464,
+        "conf": 0.655,
+        "gap": 0.191,
+        "ece": 0.206,
+        "ace": 0.22,
+        "auroc": 0.796
+      },
+      {
+        "type": "Overall",
+        "model": "InternVL3-38B",
+        "acc": 0.23,
+        "conf": 0.647,
+        "gap": 0.417,
+        "ece": 0.431,
+        "ace": 0.426,
+        "auroc": 0.652
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-7B",
+        "acc": 0.288,
+        "conf": 0.587,
+        "gap": 0.299,
+        "ece": 0.315,
+        "ace": 0.316,
+        "auroc": 0.617
+      },
+      {
+        "type": "Overall",
+        "model": "LLaVA-NeXT-34B",
+        "acc": 0.304,
+        "conf": 0.707,
+        "gap": 0.403,
+        "ece": 0.417,
+        "ace": 0.414,
+        "auroc": 0.602
+      }
+    ]
+  },
+  "calibrationECE": {
+    "pooled": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.235,
+          "platt": 0.057,
+          "isotonic": 0.04,
+          "histBinning": 0.053,
+          "hacPlatt": 0.063,
+          "hacGate": 0.052
+        },
+        "verbalized": {
+          "uncalibrated": 0.2,
+          "platt": 0.005,
+          "isotonic": 0.009,
+          "histBinning": 0.006,
+          "hacPlatt": 0.046,
+          "hacGate": 0.046
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.219,
+          "platt": 0.025,
+          "isotonic": 0.019,
+          "histBinning": 0.02,
+          "hacPlatt": 0.052,
+          "hacGate": 0.046
+        },
+        "verbalized": {
+          "uncalibrated": 0.184,
+          "platt": 0.049,
+          "isotonic": 0.035,
+          "histBinning": 0.032,
+          "hacPlatt": 0.057,
+          "hacGate": 0.057
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.219,
+          "platt": 0.021,
+          "isotonic": 0.017,
+          "histBinning": 0.02,
+          "hacPlatt": 0.02,
+          "hacGate": 0.019
+        },
+        "verbalized": {
+          "uncalibrated": 0.155,
+          "platt": 0.047,
+          "isotonic": 0.014,
+          "histBinning": 0.023,
+          "hacPlatt": 0.063,
+          "hacGate": 0.059
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.181,
+          "platt": 0.108,
+          "isotonic": 0.068,
+          "histBinning": 0.056,
+          "hacPlatt": 0.098,
+          "hacGate": 0.083
+        },
+        "verbalized": {
+          "uncalibrated": 0.19,
+          "platt": 0.037,
+          "isotonic": 0.031,
+          "histBinning": 0.025,
+          "hacPlatt": 0.056,
+          "hacGate": 0.062
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.151,
+          "platt": 0.085,
+          "isotonic": 0.083,
+          "histBinning": 0.069,
+          "hacPlatt": 0.085,
+          "hacGate": 0.075
+        },
+        "verbalized": {
+          "uncalibrated": 0.169,
+          "platt": 0.021,
+          "isotonic": 0.018,
+          "histBinning": 0.02,
+          "hacPlatt": 0.023,
+          "hacGate": 0.013
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.106,
+          "platt": 0.039,
+          "isotonic": 0.043,
+          "histBinning": 0.049,
+          "hacPlatt": 0.037,
+          "hacGate": 0.067
+        },
+        "verbalized": {
+          "uncalibrated": 0.15,
+          "platt": 0.052,
+          "isotonic": 0.034,
+          "histBinning": 0.043,
+          "hacPlatt": 0.055,
+          "hacGate": 0.052
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.122,
+          "platt": 0.072,
+          "isotonic": 0.048,
+          "histBinning": 0.044,
+          "hacPlatt": 0.073,
+          "hacGate": 0.101
+        },
+        "verbalized": {
+          "uncalibrated": 0.376,
+          "platt": 0.045,
+          "isotonic": 0.035,
+          "histBinning": 0.058,
+          "hacPlatt": 0.05,
+          "hacGate": 0.085
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.2,
+          "platt": 0.072,
+          "isotonic": 0.067,
+          "histBinning": 0.07,
+          "hacPlatt": 0.071,
+          "hacGate": 0.075
+        },
+        "verbalized": {
+          "uncalibrated": 0.247,
+          "platt": 0.052,
+          "isotonic": 0.03,
+          "histBinning": 0.031,
+          "hacPlatt": 0.055,
+          "hacGate": 0.057
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.356,
+          "platt": 0.064,
+          "isotonic": 0.035,
+          "histBinning": 0.053,
+          "hacPlatt": 0.076,
+          "hacGate": 0.091
+        },
+        "verbalized": {
+          "uncalibrated": 0.414,
+          "platt": 0.034,
+          "isotonic": 0.024,
+          "histBinning": 0.014,
+          "hacPlatt": 0.072,
+          "hacGate": 0.076
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.401,
+          "platt": 0.047,
+          "isotonic": 0.031,
+          "histBinning": 0.033,
+          "hacPlatt": 0.072,
+          "hacGate": 0.063
+        },
+        "verbalized": {
+          "uncalibrated": 0.363,
+          "platt": 0.052,
+          "isotonic": 0.044,
+          "histBinning": 0.034,
+          "hacPlatt": 0.071,
+          "hacGate": 0.067
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.351,
+          "platt": 0.04,
+          "isotonic": 0.021,
+          "histBinning": 0.032,
+          "hacPlatt": 0.081,
+          "hacGate": 0.075
+        },
+        "verbalized": {
+          "uncalibrated": 0.321,
+          "platt": 0.043,
+          "isotonic": 0.04,
+          "histBinning": 0.023,
+          "hacPlatt": 0.063,
+          "hacGate": 0.066
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.25,
+          "platt": 0.071,
+          "isotonic": 0.078,
+          "histBinning": 0.069,
+          "hacPlatt": 0.082,
+          "hacGate": 0.087
+        },
+        "verbalized": {
+          "uncalibrated": 0.421,
+          "platt": 0.042,
+          "isotonic": 0.025,
+          "histBinning": 0.028,
+          "hacPlatt": 0.087,
+          "hacGate": 0.093
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.23,
+          "platt": 0.075,
+          "isotonic": 0.05,
+          "histBinning": 0.06,
+          "hacPlatt": 0.083,
+          "hacGate": 0.084
+        },
+        "verbalized": {
+          "uncalibrated": 0.353,
+          "platt": 0.055,
+          "isotonic": 0.022,
+          "histBinning": 0.024,
+          "hacPlatt": 0.07,
+          "hacGate": 0.074
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.294,
+          "platt": 0.073,
+          "isotonic": 0.048,
+          "histBinning": 0.058,
+          "hacPlatt": 0.075,
+          "hacGate": 0.076
+        },
+        "verbalized": {
+          "uncalibrated": 0.407,
+          "platt": 0.075,
+          "isotonic": 0.027,
+          "histBinning": 0.024,
+          "hacPlatt": 0.094,
+          "hacGate": 0.097
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.259,
+          "platt": 0.064,
+          "isotonic": 0.048,
+          "histBinning": 0.055,
+          "hacPlatt": 0.068,
+          "hacGate": 0.071
+        },
+        "verbalized": {
+          "uncalibrated": 0.541,
+          "platt": 0.02,
+          "isotonic": 0.037,
+          "histBinning": 0.035,
+          "hacPlatt": 0.061,
+          "hacGate": 0.068
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.355,
+          "platt": 0.084,
+          "isotonic": 0.064,
+          "histBinning": 0.079,
+          "hacPlatt": 0.072,
+          "hacGate": 0.076
+        },
+        "verbalized": {
+          "uncalibrated": 0.556,
+          "platt": 0.055,
+          "isotonic": 0.052,
+          "histBinning": 0.05,
+          "hacPlatt": 0.089,
+          "hacGate": 0.09
+        }
+      }
+    ],
+    "vqarad": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.288,
+          "platt": 0.115,
+          "isotonic": 0.086,
+          "histBinning": 0.117,
+          "hacPlatt": 0.118,
+          "hacGate": 0.11
+        },
+        "verbalized": {
+          "uncalibrated": 0.245,
+          "platt": 0.013,
+          "isotonic": 0.014,
+          "histBinning": 0.013,
+          "hacPlatt": 0.047,
+          "hacGate": 0.032
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.247,
+          "platt": 0.057,
+          "isotonic": 0.037,
+          "histBinning": 0.044,
+          "hacPlatt": 0.055,
+          "hacGate": 0.049
+        },
+        "verbalized": {
+          "uncalibrated": 0.23,
+          "platt": 0.059,
+          "isotonic": 0.055,
+          "histBinning": 0.067,
+          "hacPlatt": 0.048,
+          "hacGate": 0.064
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.23,
+          "platt": 0.06,
+          "isotonic": 0.046,
+          "histBinning": 0.058,
+          "hacPlatt": 0.057,
+          "hacGate": 0.054
+        },
+        "verbalized": {
+          "uncalibrated": 0.174,
+          "platt": 0.061,
+          "isotonic": 0.045,
+          "histBinning": 0.048,
+          "hacPlatt": 0.057,
+          "hacGate": 0.051
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.232,
+          "platt": 0.147,
+          "isotonic": 0.099,
+          "histBinning": 0.156,
+          "hacPlatt": 0.146,
+          "hacGate": 0.131
+        },
+        "verbalized": {
+          "uncalibrated": 0.232,
+          "platt": 0.055,
+          "isotonic": 0.052,
+          "histBinning": 0.062,
+          "hacPlatt": 0.085,
+          "hacGate": 0.078
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.188,
+          "platt": 0.128,
+          "isotonic": 0.133,
+          "histBinning": 0.121,
+          "hacPlatt": 0.129,
+          "hacGate": 0.149
+        },
+        "verbalized": {
+          "uncalibrated": 0.203,
+          "platt": 0.023,
+          "isotonic": 0.028,
+          "histBinning": 0.044,
+          "hacPlatt": 0.033,
+          "hacGate": 0.035
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.124,
+          "platt": 0.108,
+          "isotonic": 0.071,
+          "histBinning": 0.103,
+          "hacPlatt": 0.108,
+          "hacGate": 0.119
+        },
+        "verbalized": {
+          "uncalibrated": 0.183,
+          "platt": 0.083,
+          "isotonic": 0.061,
+          "histBinning": 0.057,
+          "hacPlatt": 0.083,
+          "hacGate": 0.037
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.133,
+          "platt": 0.104,
+          "isotonic": 0.107,
+          "histBinning": 0.12,
+          "hacPlatt": 0.104,
+          "hacGate": 0.118
+        },
+        "verbalized": {
+          "uncalibrated": 0.357,
+          "platt": 0.029,
+          "isotonic": 0.048,
+          "histBinning": 0.078,
+          "hacPlatt": 0.038,
+          "hacGate": 0.112
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.212,
+          "platt": 0.123,
+          "isotonic": 0.13,
+          "histBinning": 0.117,
+          "hacPlatt": 0.123,
+          "hacGate": 0.129
+        },
+        "verbalized": {
+          "uncalibrated": 0.27,
+          "platt": 0.019,
+          "isotonic": 0.044,
+          "histBinning": 0.038,
+          "hacPlatt": 0.03,
+          "hacGate": 0.049
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.43,
+          "platt": 0.12,
+          "isotonic": 0.057,
+          "histBinning": 0.152,
+          "hacPlatt": 0.137,
+          "hacGate": 0.172
+        },
+        "verbalized": {
+          "uncalibrated": 0.369,
+          "platt": 0.062,
+          "isotonic": 0.063,
+          "histBinning": 0.063,
+          "hacPlatt": 0.139,
+          "hacGate": 0.132
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.468,
+          "platt": 0.117,
+          "isotonic": 0.097,
+          "histBinning": 0.112,
+          "hacPlatt": 0.176,
+          "hacGate": 0.163
+        },
+        "verbalized": {
+          "uncalibrated": 0.389,
+          "platt": 0.153,
+          "isotonic": 0.164,
+          "histBinning": 0.116,
+          "hacPlatt": 0.185,
+          "hacGate": 0.172
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.465,
+          "platt": 0.052,
+          "isotonic": 0.046,
+          "histBinning": 0.051,
+          "hacPlatt": 0.148,
+          "hacGate": 0.147
+        },
+        "verbalized": {
+          "uncalibrated": 0.339,
+          "platt": 0.145,
+          "isotonic": 0.119,
+          "histBinning": 0.126,
+          "hacPlatt": 0.166,
+          "hacGate": 0.19
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.3,
+          "platt": 0.177,
+          "isotonic": 0.116,
+          "histBinning": 0.141,
+          "hacPlatt": 0.17,
+          "hacGate": 0.171
+        },
+        "verbalized": {
+          "uncalibrated": 0.428,
+          "platt": 0.007,
+          "isotonic": 0.057,
+          "histBinning": 0.054,
+          "hacPlatt": 0.186,
+          "hacGate": 0.178
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.35,
+          "platt": 0.14,
+          "isotonic": 0.123,
+          "histBinning": 0.164,
+          "hacPlatt": 0.149,
+          "hacGate": 0.178
+        },
+        "verbalized": {
+          "uncalibrated": 0.44,
+          "platt": 0.074,
+          "isotonic": 0.059,
+          "histBinning": 0.074,
+          "hacPlatt": 0.199,
+          "hacGate": 0.14
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.279,
+          "platt": 0.172,
+          "isotonic": 0.117,
+          "histBinning": 0.166,
+          "hacPlatt": 0.192,
+          "hacGate": 0.179
+        },
+        "verbalized": {
+          "uncalibrated": 0.411,
+          "platt": 0.077,
+          "isotonic": 0.06,
+          "histBinning": 0.067,
+          "hacPlatt": 0.165,
+          "hacGate": 0.186
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.297,
+          "platt": 0.178,
+          "isotonic": 0.109,
+          "histBinning": 0.21,
+          "hacPlatt": 0.159,
+          "hacGate": 0.183
+        },
+        "verbalized": {
+          "uncalibrated": 0.505,
+          "platt": 0.073,
+          "isotonic": 0.063,
+          "histBinning": 0.063,
+          "hacPlatt": 0.169,
+          "hacGate": 0.138
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.342,
+          "platt": 0.154,
+          "isotonic": 0.1,
+          "histBinning": 0.152,
+          "hacPlatt": 0.164,
+          "hacGate": 0.137
+        },
+        "verbalized": {
+          "uncalibrated": 0.54,
+          "platt": 0.146,
+          "isotonic": 0.149,
+          "histBinning": 0.15,
+          "hacPlatt": 0.205,
+          "hacGate": 0.206
+        }
+      }
+    ],
+    "slake": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.199,
+          "platt": 0.047,
+          "isotonic": 0.04,
+          "histBinning": 0.044,
+          "hacPlatt": 0.068,
+          "hacGate": 0.077
+        },
+        "verbalized": {
+          "uncalibrated": 0.15,
+          "platt": 0.019,
+          "isotonic": 0.018,
+          "histBinning": 0.008,
+          "hacPlatt": 0.022,
+          "hacGate": 0.042
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.206,
+          "platt": 0.032,
+          "isotonic": 0.031,
+          "histBinning": 0.033,
+          "hacPlatt": 0.094,
+          "hacGate": 0.091
+        },
+        "verbalized": {
+          "uncalibrated": 0.171,
+          "platt": 0.07,
+          "isotonic": 0.031,
+          "histBinning": 0.041,
+          "hacPlatt": 0.07,
+          "hacGate": 0.069
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.197,
+          "platt": 0.0,
+          "isotonic": 0.0,
+          "histBinning": 0.0,
+          "hacPlatt": 0.086,
+          "hacGate": 0.086
+        },
+        "verbalized": {
+          "uncalibrated": 0.143,
+          "platt": 0.07,
+          "isotonic": 0.018,
+          "histBinning": 0.03,
+          "hacPlatt": 0.072,
+          "hacGate": 0.034
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.175,
+          "platt": 0.123,
+          "isotonic": 0.1,
+          "histBinning": 0.08,
+          "hacPlatt": 0.156,
+          "hacGate": 0.137
+        },
+        "verbalized": {
+          "uncalibrated": 0.17,
+          "platt": 0.067,
+          "isotonic": 0.033,
+          "histBinning": 0.012,
+          "hacPlatt": 0.101,
+          "hacGate": 0.064
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.158,
+          "platt": 0.087,
+          "isotonic": 0.083,
+          "histBinning": 0.079,
+          "hacPlatt": 0.089,
+          "hacGate": 0.092
+        },
+        "verbalized": {
+          "uncalibrated": 0.165,
+          "platt": 0.038,
+          "isotonic": 0.024,
+          "histBinning": 0.03,
+          "hacPlatt": 0.053,
+          "hacGate": 0.013
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.107,
+          "platt": 0.068,
+          "isotonic": 0.058,
+          "histBinning": 0.061,
+          "hacPlatt": 0.055,
+          "hacGate": 0.077
+        },
+        "verbalized": {
+          "uncalibrated": 0.154,
+          "platt": 0.071,
+          "isotonic": 0.046,
+          "histBinning": 0.037,
+          "hacPlatt": 0.089,
+          "hacGate": 0.07
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.132,
+          "platt": 0.072,
+          "isotonic": 0.084,
+          "histBinning": 0.073,
+          "hacPlatt": 0.078,
+          "hacGate": 0.117
+        },
+        "verbalized": {
+          "uncalibrated": 0.377,
+          "platt": 0.023,
+          "isotonic": 0.085,
+          "histBinning": 0.082,
+          "hacPlatt": 0.023,
+          "hacGate": 0.138
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.202,
+          "platt": 0.059,
+          "isotonic": 0.046,
+          "histBinning": 0.052,
+          "hacPlatt": 0.051,
+          "hacGate": 0.083
+        },
+        "verbalized": {
+          "uncalibrated": 0.234,
+          "platt": 0.063,
+          "isotonic": 0.037,
+          "histBinning": 0.04,
+          "hacPlatt": 0.063,
+          "hacGate": 0.09
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.298,
+          "platt": 0.091,
+          "isotonic": 0.058,
+          "histBinning": 0.071,
+          "hacPlatt": 0.101,
+          "hacGate": 0.117
+        },
+        "verbalized": {
+          "uncalibrated": 0.346,
+          "platt": 0.031,
+          "isotonic": 0.03,
+          "histBinning": 0.026,
+          "hacPlatt": 0.095,
+          "hacGate": 0.091
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.339,
+          "platt": 0.057,
+          "isotonic": 0.042,
+          "histBinning": 0.055,
+          "hacPlatt": 0.088,
+          "hacGate": 0.079
+        },
+        "verbalized": {
+          "uncalibrated": 0.299,
+          "platt": 0.056,
+          "isotonic": 0.045,
+          "histBinning": 0.042,
+          "hacPlatt": 0.093,
+          "hacGate": 0.082
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.272,
+          "platt": 0.052,
+          "isotonic": 0.041,
+          "histBinning": 0.051,
+          "hacPlatt": 0.095,
+          "hacGate": 0.083
+        },
+        "verbalized": {
+          "uncalibrated": 0.257,
+          "platt": 0.075,
+          "isotonic": 0.05,
+          "histBinning": 0.037,
+          "hacPlatt": 0.088,
+          "hacGate": 0.07
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.23,
+          "platt": 0.089,
+          "isotonic": 0.079,
+          "histBinning": 0.069,
+          "hacPlatt": 0.11,
+          "hacGate": 0.101
+        },
+        "verbalized": {
+          "uncalibrated": 0.34,
+          "platt": 0.063,
+          "isotonic": 0.034,
+          "histBinning": 0.036,
+          "hacPlatt": 0.107,
+          "hacGate": 0.108
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.229,
+          "platt": 0.082,
+          "isotonic": 0.075,
+          "histBinning": 0.075,
+          "hacPlatt": 0.095,
+          "hacGate": 0.076
+        },
+        "verbalized": {
+          "uncalibrated": 0.264,
+          "platt": 0.058,
+          "isotonic": 0.027,
+          "histBinning": 0.03,
+          "hacPlatt": 0.082,
+          "hacGate": 0.078
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.238,
+          "platt": 0.095,
+          "isotonic": 0.065,
+          "histBinning": 0.07,
+          "hacPlatt": 0.089,
+          "hacGate": 0.097
+        },
+        "verbalized": {
+          "uncalibrated": 0.353,
+          "platt": 0.062,
+          "isotonic": 0.044,
+          "histBinning": 0.04,
+          "hacPlatt": 0.107,
+          "hacGate": 0.085
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.25,
+          "platt": 0.085,
+          "isotonic": 0.077,
+          "histBinning": 0.084,
+          "hacPlatt": 0.108,
+          "hacGate": 0.104
+        },
+        "verbalized": {
+          "uncalibrated": 0.45,
+          "platt": 0.055,
+          "isotonic": 0.043,
+          "histBinning": 0.044,
+          "hacPlatt": 0.106,
+          "hacGate": 0.107
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.289,
+          "platt": 0.172,
+          "isotonic": 0.134,
+          "histBinning": 0.148,
+          "hacPlatt": 0.162,
+          "hacGate": 0.161
+        },
+        "verbalized": {
+          "uncalibrated": 0.455,
+          "platt": 0.069,
+          "isotonic": 0.067,
+          "histBinning": 0.066,
+          "hacPlatt": 0.146,
+          "hacGate": 0.124
+        }
+      }
+    ],
+    "vqamed": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.286,
+          "platt": 0.061,
+          "isotonic": 0.051,
+          "histBinning": 0.062,
+          "hacPlatt": 0.064,
+          "hacGate": 0.065
+        },
+        "verbalized": {
+          "uncalibrated": 0.297,
+          "platt": 0.062,
+          "isotonic": 0.042,
+          "histBinning": 0.037,
+          "hacPlatt": 0.083,
+          "hacGate": 0.042
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.242,
+          "platt": 0.065,
+          "isotonic": 0.063,
+          "histBinning": 0.064,
+          "hacPlatt": 0.081,
+          "hacGate": 0.079
+        },
+        "verbalized": {
+          "uncalibrated": 0.159,
+          "platt": 0.032,
+          "isotonic": 0.085,
+          "histBinning": 0.129,
+          "hacPlatt": 0.091,
+          "hacGate": 0.087
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.296,
+          "platt": 0.022,
+          "isotonic": 0.022,
+          "histBinning": 0.022,
+          "hacPlatt": 0.021,
+          "hacGate": 0.021
+        },
+        "verbalized": {
+          "uncalibrated": 0.2,
+          "platt": 0.113,
+          "isotonic": 0.077,
+          "histBinning": 0.138,
+          "hacPlatt": 0.088,
+          "hacGate": 0.036
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.21,
+          "platt": 0.178,
+          "isotonic": 0.151,
+          "histBinning": 0.154,
+          "hacPlatt": 0.178,
+          "hacGate": 0.107
+        },
+        "verbalized": {
+          "uncalibrated": 0.136,
+          "platt": 0.096,
+          "isotonic": 0.077,
+          "histBinning": 0.09,
+          "hacPlatt": 0.096,
+          "hacGate": 0.114
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.163,
+          "platt": 0.128,
+          "isotonic": 0.113,
+          "histBinning": 0.146,
+          "hacPlatt": 0.101,
+          "hacGate": 0.102
+        },
+        "verbalized": {
+          "uncalibrated": 0.089,
+          "platt": 0.028,
+          "isotonic": 0.027,
+          "histBinning": 0.024,
+          "hacPlatt": 0.026,
+          "hacGate": 0.025
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.338,
+          "platt": 0.013,
+          "isotonic": 0.162,
+          "histBinning": 0.215,
+          "hacPlatt": 0.013,
+          "hacGate": 0.178
+        },
+        "verbalized": {
+          "uncalibrated": 0.069,
+          "platt": 0.113,
+          "isotonic": 0.087,
+          "histBinning": 0.109,
+          "hacPlatt": 0.13,
+          "hacGate": 0.041
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.258,
+          "platt": 0.105,
+          "isotonic": 0.181,
+          "histBinning": 0.226,
+          "hacPlatt": 0.104,
+          "hacGate": 0.169
+        },
+        "verbalized": {
+          "uncalibrated": 0.453,
+          "platt": 0.051,
+          "isotonic": 0.114,
+          "histBinning": 0.078,
+          "hacPlatt": 0.048,
+          "hacGate": 0.069
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.291,
+          "platt": 0.065,
+          "isotonic": 0.116,
+          "histBinning": 0.218,
+          "hacPlatt": 0.106,
+          "hacGate": 0.185
+        },
+        "verbalized": {
+          "uncalibrated": 0.265,
+          "platt": 0.048,
+          "isotonic": 0.039,
+          "histBinning": 0.047,
+          "hacPlatt": 0.049,
+          "hacGate": 0.05
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.461,
+          "platt": 0.067,
+          "isotonic": 0.059,
+          "histBinning": 0.077,
+          "hacPlatt": 0.076,
+          "hacGate": 0.093
+        },
+        "verbalized": {
+          "uncalibrated": 0.547,
+          "platt": 0.032,
+          "isotonic": 0.02,
+          "histBinning": 0.012,
+          "hacPlatt": 0.121,
+          "hacGate": 0.112
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.488,
+          "platt": 0.051,
+          "isotonic": 0.044,
+          "histBinning": 0.042,
+          "hacPlatt": 0.127,
+          "hacGate": 0.135
+        },
+        "verbalized": {
+          "uncalibrated": 0.455,
+          "platt": 0.083,
+          "isotonic": 0.085,
+          "histBinning": 0.042,
+          "hacPlatt": 0.132,
+          "hacGate": 0.118
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.441,
+          "platt": 0.055,
+          "isotonic": 0.031,
+          "histBinning": 0.041,
+          "hacPlatt": 0.117,
+          "hacGate": 0.116
+        },
+        "verbalized": {
+          "uncalibrated": 0.417,
+          "platt": 0.108,
+          "isotonic": 0.036,
+          "histBinning": 0.035,
+          "hacPlatt": 0.137,
+          "hacGate": 0.131
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.294,
+          "platt": 0.119,
+          "isotonic": 0.114,
+          "histBinning": 0.113,
+          "hacPlatt": 0.104,
+          "hacGate": 0.107
+        },
+        "verbalized": {
+          "uncalibrated": 0.55,
+          "platt": 0.006,
+          "isotonic": 0.033,
+          "histBinning": 0.034,
+          "hacPlatt": 0.151,
+          "hacGate": 0.154
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.212,
+          "platt": 0.133,
+          "isotonic": 0.078,
+          "histBinning": 0.098,
+          "hacPlatt": 0.167,
+          "hacGate": 0.152
+        },
+        "verbalized": {
+          "uncalibrated": 0.458,
+          "platt": 0.028,
+          "isotonic": 0.024,
+          "histBinning": 0.024,
+          "hacPlatt": 0.141,
+          "hacGate": 0.148
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.444,
+          "platt": 0.065,
+          "isotonic": 0.055,
+          "histBinning": 0.067,
+          "hacPlatt": 0.085,
+          "hacGate": 0.087
+        },
+        "verbalized": {
+          "uncalibrated": 0.495,
+          "platt": 0.141,
+          "isotonic": 0.026,
+          "histBinning": 0.029,
+          "hacPlatt": 0.157,
+          "hacGate": 0.162
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.323,
+          "platt": 0.116,
+          "isotonic": 0.049,
+          "histBinning": 0.079,
+          "hacPlatt": 0.142,
+          "hacGate": 0.098
+        },
+        "verbalized": {
+          "uncalibrated": 0.703,
+          "platt": 0.028,
+          "isotonic": 0.026,
+          "histBinning": 0.026,
+          "hacPlatt": 0.09,
+          "hacGate": 0.098
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.436,
+          "platt": 0.072,
+          "isotonic": 0.047,
+          "histBinning": 0.091,
+          "hacPlatt": 0.099,
+          "hacGate": 0.089
+        },
+        "verbalized": {
+          "uncalibrated": 0.63,
+          "platt": 0.064,
+          "isotonic": 0.047,
+          "histBinning": 0.047,
+          "hacPlatt": 0.141,
+          "hacGate": 0.129
+        }
+      }
+    ]
+  },
+  "calibrationAUROC": {
+    "pooled": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.586,
+          "platt": 0.586,
+          "isotonic": 0.577,
+          "histBinning": 0.583,
+          "hacPlatt": 0.653,
+          "hacGate": 0.654
+        },
+        "verbalized": {
+          "uncalibrated": 0.559,
+          "platt": 0.559,
+          "isotonic": 0.557,
+          "histBinning": 0.503,
+          "hacPlatt": 0.644,
+          "hacGate": 0.648
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.551,
+          "platt": 0.551,
+          "isotonic": 0.556,
+          "histBinning": 0.544,
+          "hacPlatt": 0.639,
+          "hacGate": 0.639
+        },
+        "verbalized": {
+          "uncalibrated": 0.6,
+          "platt": 0.6,
+          "isotonic": 0.604,
+          "histBinning": 0.569,
+          "hacPlatt": 0.608,
+          "hacGate": 0.608
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.521,
+          "platt": 0.521,
+          "isotonic": 0.509,
+          "histBinning": 0.506,
+          "hacPlatt": 0.61,
+          "hacGate": 0.61
+        },
+        "verbalized": {
+          "uncalibrated": 0.596,
+          "platt": 0.596,
+          "isotonic": 0.595,
+          "histBinning": 0.522,
+          "hacPlatt": 0.651,
+          "hacGate": 0.651
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.693,
+          "platt": 0.693,
+          "isotonic": 0.691,
+          "histBinning": 0.692,
+          "hacPlatt": 0.702,
+          "hacGate": 0.705
+        },
+        "verbalized": {
+          "uncalibrated": 0.599,
+          "platt": 0.599,
+          "isotonic": 0.599,
+          "histBinning": 0.577,
+          "hacPlatt": 0.649,
+          "hacGate": 0.658
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.663,
+          "platt": 0.663,
+          "isotonic": 0.66,
+          "histBinning": 0.632,
+          "hacPlatt": 0.677,
+          "hacGate": 0.678
+        },
+        "verbalized": {
+          "uncalibrated": 0.522,
+          "platt": 0.522,
+          "isotonic": 0.522,
+          "histBinning": 0.502,
+          "hacPlatt": 0.545,
+          "hacGate": 0.545
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.662,
+          "platt": 0.662,
+          "isotonic": 0.658,
+          "histBinning": 0.639,
+          "hacPlatt": 0.661,
+          "hacGate": 0.66
+        },
+        "verbalized": {
+          "uncalibrated": 0.626,
+          "platt": 0.626,
+          "isotonic": 0.626,
+          "histBinning": 0.598,
+          "hacPlatt": 0.657,
+          "hacGate": 0.657
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.598,
+          "platt": 0.598,
+          "isotonic": 0.587,
+          "histBinning": 0.591,
+          "hacPlatt": 0.597,
+          "hacGate": 0.598
+        },
+        "verbalized": {
+          "uncalibrated": 0.558,
+          "platt": 0.558,
+          "isotonic": 0.562,
+          "histBinning": 0.541,
+          "hacPlatt": 0.547,
+          "hacGate": 0.556
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.618,
+          "platt": 0.618,
+          "isotonic": 0.617,
+          "histBinning": 0.608,
+          "hacPlatt": 0.62,
+          "hacGate": 0.619
+        },
+        "verbalized": {
+          "uncalibrated": 0.58,
+          "platt": 0.58,
+          "isotonic": 0.579,
+          "histBinning": 0.576,
+          "hacPlatt": 0.574,
+          "hacGate": 0.574
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.695,
+          "platt": 0.695,
+          "isotonic": 0.695,
+          "histBinning": 0.687,
+          "hacPlatt": 0.729,
+          "hacGate": 0.729
+        },
+        "verbalized": {
+          "uncalibrated": 0.59,
+          "platt": 0.59,
+          "isotonic": 0.59,
+          "histBinning": 0.558,
+          "hacPlatt": 0.703,
+          "hacGate": 0.704
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.643,
+          "platt": 0.643,
+          "isotonic": 0.642,
+          "histBinning": 0.628,
+          "hacPlatt": 0.75,
+          "hacGate": 0.75
+        },
+        "verbalized": {
+          "uncalibrated": 0.71,
+          "platt": 0.71,
+          "isotonic": 0.71,
+          "histBinning": 0.674,
+          "hacPlatt": 0.771,
+          "hacGate": 0.743
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.641,
+          "platt": 0.641,
+          "isotonic": 0.641,
+          "histBinning": 0.634,
+          "hacPlatt": 0.753,
+          "hacGate": 0.753
+        },
+        "verbalized": {
+          "uncalibrated": 0.702,
+          "platt": 0.702,
+          "isotonic": 0.698,
+          "histBinning": 0.656,
+          "hacPlatt": 0.764,
+          "hacGate": 0.758
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.782,
+          "platt": 0.782,
+          "isotonic": 0.781,
+          "histBinning": 0.777,
+          "hacPlatt": 0.796,
+          "hacGate": 0.799
+        },
+        "verbalized": {
+          "uncalibrated": 0.543,
+          "platt": 0.543,
+          "isotonic": 0.56,
+          "histBinning": 0.559,
+          "hacPlatt": 0.731,
+          "hacGate": 0.731
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.764,
+          "platt": 0.764,
+          "isotonic": 0.763,
+          "histBinning": 0.749,
+          "hacPlatt": 0.789,
+          "hacGate": 0.793
+        },
+        "verbalized": {
+          "uncalibrated": 0.614,
+          "platt": 0.614,
+          "isotonic": 0.62,
+          "histBinning": 0.619,
+          "hacPlatt": 0.742,
+          "hacGate": 0.736
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.74,
+          "platt": 0.74,
+          "isotonic": 0.736,
+          "histBinning": 0.728,
+          "hacPlatt": 0.756,
+          "hacGate": 0.757
+        },
+        "verbalized": {
+          "uncalibrated": 0.656,
+          "platt": 0.656,
+          "isotonic": 0.668,
+          "histBinning": 0.666,
+          "hacPlatt": 0.701,
+          "hacGate": 0.692
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.706,
+          "platt": 0.706,
+          "isotonic": 0.703,
+          "histBinning": 0.694,
+          "hacPlatt": 0.725,
+          "hacGate": 0.721
+        },
+        "verbalized": {
+          "uncalibrated": 0.603,
+          "platt": 0.603,
+          "isotonic": 0.599,
+          "histBinning": 0.601,
+          "hacPlatt": 0.703,
+          "hacGate": 0.702
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.645,
+          "platt": 0.645,
+          "isotonic": 0.633,
+          "histBinning": 0.611,
+          "hacPlatt": 0.66,
+          "hacGate": 0.657
+        },
+        "verbalized": {
+          "uncalibrated": 0.613,
+          "platt": 0.613,
+          "isotonic": 0.613,
+          "histBinning": 0.611,
+          "hacPlatt": 0.727,
+          "hacGate": 0.727
+        }
+      }
+    ],
+    "vqarad": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.56,
+          "platt": 0.56,
+          "isotonic": 0.561,
+          "histBinning": 0.566,
+          "hacPlatt": 0.621,
+          "hacGate": 0.621
+        },
+        "verbalized": {
+          "uncalibrated": 0.518,
+          "platt": 0.518,
+          "isotonic": 0.515,
+          "histBinning": 0.504,
+          "hacPlatt": 0.601,
+          "hacGate": 0.612
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.537,
+          "platt": 0.537,
+          "isotonic": 0.539,
+          "histBinning": 0.546,
+          "hacPlatt": 0.566,
+          "hacGate": 0.534
+        },
+        "verbalized": {
+          "uncalibrated": 0.575,
+          "platt": 0.575,
+          "isotonic": 0.58,
+          "histBinning": 0.591,
+          "hacPlatt": 0.562,
+          "hacGate": 0.592
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.551,
+          "platt": 0.551,
+          "isotonic": 0.522,
+          "histBinning": 0.515,
+          "hacPlatt": 0.576,
+          "hacGate": 0.541
+        },
+        "verbalized": {
+          "uncalibrated": 0.559,
+          "platt": 0.559,
+          "isotonic": 0.554,
+          "histBinning": 0.511,
+          "hacPlatt": 0.588,
+          "hacGate": 0.588
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.687,
+          "platt": 0.687,
+          "isotonic": 0.697,
+          "histBinning": 0.702,
+          "hacPlatt": 0.68,
+          "hacGate": 0.681
+        },
+        "verbalized": {
+          "uncalibrated": 0.675,
+          "platt": 0.675,
+          "isotonic": 0.67,
+          "histBinning": 0.643,
+          "hacPlatt": 0.663,
+          "hacGate": 0.662
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.616,
+          "platt": 0.616,
+          "isotonic": 0.61,
+          "histBinning": 0.57,
+          "hacPlatt": 0.595,
+          "hacGate": 0.6
+        },
+        "verbalized": {
+          "uncalibrated": 0.503,
+          "platt": 0.503,
+          "isotonic": 0.476,
+          "histBinning": 0.449,
+          "hacPlatt": 0.499,
+          "hacGate": 0.512
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.666,
+          "platt": 0.666,
+          "isotonic": 0.645,
+          "histBinning": 0.617,
+          "hacPlatt": 0.666,
+          "hacGate": 0.666
+        },
+        "verbalized": {
+          "uncalibrated": 0.598,
+          "platt": 0.598,
+          "isotonic": 0.562,
+          "histBinning": 0.539,
+          "hacPlatt": 0.598,
+          "hacGate": 0.6
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.618,
+          "platt": 0.618,
+          "isotonic": 0.588,
+          "histBinning": 0.576,
+          "hacPlatt": 0.618,
+          "hacGate": 0.618
+        },
+        "verbalized": {
+          "uncalibrated": 0.549,
+          "platt": 0.549,
+          "isotonic": 0.565,
+          "histBinning": 0.561,
+          "hacPlatt": 0.482,
+          "hacGate": 0.551
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.625,
+          "platt": 0.625,
+          "isotonic": 0.6,
+          "histBinning": 0.607,
+          "hacPlatt": 0.624,
+          "hacGate": 0.624
+        },
+        "verbalized": {
+          "uncalibrated": 0.549,
+          "platt": 0.549,
+          "isotonic": 0.548,
+          "histBinning": 0.538,
+          "hacPlatt": 0.551,
+          "hacGate": 0.553
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.666,
+          "platt": 0.666,
+          "isotonic": 0.65,
+          "histBinning": 0.601,
+          "hacPlatt": 0.672,
+          "hacGate": 0.676
+        },
+        "verbalized": {
+          "uncalibrated": 0.625,
+          "platt": 0.625,
+          "isotonic": 0.599,
+          "histBinning": 0.587,
+          "hacPlatt": 0.716,
+          "hacGate": 0.717
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.675,
+          "platt": 0.675,
+          "isotonic": 0.676,
+          "histBinning": 0.614,
+          "hacPlatt": 0.717,
+          "hacGate": 0.717
+        },
+        "verbalized": {
+          "uncalibrated": 0.753,
+          "platt": 0.753,
+          "isotonic": 0.753,
+          "histBinning": 0.735,
+          "hacPlatt": 0.774,
+          "hacGate": 0.746
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.577,
+          "platt": 0.578,
+          "isotonic": 0.579,
+          "histBinning": 0.548,
+          "hacPlatt": 0.753,
+          "hacGate": 0.745
+        },
+        "verbalized": {
+          "uncalibrated": 0.708,
+          "platt": 0.708,
+          "isotonic": 0.698,
+          "histBinning": 0.653,
+          "hacPlatt": 0.788,
+          "hacGate": 0.798
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.727,
+          "platt": 0.727,
+          "isotonic": 0.705,
+          "histBinning": 0.663,
+          "hacPlatt": 0.803,
+          "hacGate": 0.815
+        },
+        "verbalized": {
+          "uncalibrated": 0.514,
+          "platt": 0.514,
+          "isotonic": 0.468,
+          "histBinning": 0.439,
+          "hacPlatt": 0.806,
+          "hacGate": 0.808
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.654,
+          "platt": 0.654,
+          "isotonic": 0.64,
+          "histBinning": 0.598,
+          "hacPlatt": 0.699,
+          "hacGate": 0.704
+        },
+        "verbalized": {
+          "uncalibrated": 0.616,
+          "platt": 0.616,
+          "isotonic": 0.617,
+          "histBinning": 0.604,
+          "hacPlatt": 0.739,
+          "hacGate": 0.713
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.769,
+          "platt": 0.769,
+          "isotonic": 0.768,
+          "histBinning": 0.738,
+          "hacPlatt": 0.796,
+          "hacGate": 0.794
+        },
+        "verbalized": {
+          "uncalibrated": 0.72,
+          "platt": 0.72,
+          "isotonic": 0.716,
+          "histBinning": 0.715,
+          "hacPlatt": 0.771,
+          "hacGate": 0.726
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.745,
+          "platt": 0.745,
+          "isotonic": 0.749,
+          "histBinning": 0.631,
+          "hacPlatt": 0.788,
+          "hacGate": 0.788
+        },
+        "verbalized": {
+          "uncalibrated": 0.589,
+          "platt": 0.589,
+          "isotonic": 0.581,
+          "histBinning": 0.536,
+          "hacPlatt": 0.737,
+          "hacGate": 0.737
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.713,
+          "platt": 0.713,
+          "isotonic": 0.728,
+          "histBinning": 0.69,
+          "hacPlatt": 0.704,
+          "hacGate": 0.696
+        },
+        "verbalized": {
+          "uncalibrated": 0.701,
+          "platt": 0.701,
+          "isotonic": 0.699,
+          "histBinning": 0.662,
+          "hacPlatt": 0.807,
+          "hacGate": 0.819
+        }
+      }
+    ],
+    "slake": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.607,
+          "platt": 0.607,
+          "isotonic": 0.607,
+          "histBinning": 0.566,
+          "hacPlatt": 0.656,
+          "hacGate": 0.656
+        },
+        "verbalized": {
+          "uncalibrated": 0.586,
+          "platt": 0.586,
+          "isotonic": 0.586,
+          "histBinning": 0.5,
+          "hacPlatt": 0.657,
+          "hacGate": 0.654
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.56,
+          "platt": 0.56,
+          "isotonic": 0.559,
+          "histBinning": 0.557,
+          "hacPlatt": 0.686,
+          "hacGate": 0.686
+        },
+        "verbalized": {
+          "uncalibrated": 0.616,
+          "platt": 0.616,
+          "isotonic": 0.603,
+          "histBinning": 0.558,
+          "hacPlatt": 0.608,
+          "hacGate": 0.609
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.5,
+          "platt": 0.5,
+          "isotonic": 0.5,
+          "histBinning": 0.5,
+          "hacPlatt": 0.652,
+          "hacGate": 0.652
+        },
+        "verbalized": {
+          "uncalibrated": 0.618,
+          "platt": 0.618,
+          "isotonic": 0.611,
+          "histBinning": 0.496,
+          "hacPlatt": 0.69,
+          "hacGate": 0.69
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.686,
+          "platt": 0.686,
+          "isotonic": 0.685,
+          "histBinning": 0.668,
+          "hacPlatt": 0.732,
+          "hacGate": 0.732
+        },
+        "verbalized": {
+          "uncalibrated": 0.554,
+          "platt": 0.554,
+          "isotonic": 0.6,
+          "histBinning": 0.52,
+          "hacPlatt": 0.699,
+          "hacGate": 0.696
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.674,
+          "platt": 0.674,
+          "isotonic": 0.675,
+          "histBinning": 0.631,
+          "hacPlatt": 0.687,
+          "hacGate": 0.692
+        },
+        "verbalized": {
+          "uncalibrated": 0.535,
+          "platt": 0.535,
+          "isotonic": 0.535,
+          "histBinning": 0.509,
+          "hacPlatt": 0.509,
+          "hacGate": 0.509
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.695,
+          "platt": 0.695,
+          "isotonic": 0.684,
+          "histBinning": 0.651,
+          "hacPlatt": 0.688,
+          "hacGate": 0.7
+        },
+        "verbalized": {
+          "uncalibrated": 0.632,
+          "platt": 0.632,
+          "isotonic": 0.638,
+          "histBinning": 0.604,
+          "hacPlatt": 0.68,
+          "hacGate": 0.663
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.6,
+          "platt": 0.6,
+          "isotonic": 0.576,
+          "histBinning": 0.567,
+          "hacPlatt": 0.602,
+          "hacGate": 0.605
+        },
+        "verbalized": {
+          "uncalibrated": 0.566,
+          "platt": 0.566,
+          "isotonic": 0.568,
+          "histBinning": 0.525,
+          "hacPlatt": 0.536,
+          "hacGate": 0.552
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.602,
+          "platt": 0.602,
+          "isotonic": 0.605,
+          "histBinning": 0.602,
+          "hacPlatt": 0.61,
+          "hacGate": 0.608
+        },
+        "verbalized": {
+          "uncalibrated": 0.606,
+          "platt": 0.606,
+          "isotonic": 0.614,
+          "histBinning": 0.617,
+          "hacPlatt": 0.61,
+          "hacGate": 0.611
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.69,
+          "platt": 0.69,
+          "isotonic": 0.692,
+          "histBinning": 0.676,
+          "hacPlatt": 0.721,
+          "hacGate": 0.721
+        },
+        "verbalized": {
+          "uncalibrated": 0.603,
+          "platt": 0.603,
+          "isotonic": 0.6,
+          "histBinning": 0.539,
+          "hacPlatt": 0.672,
+          "hacGate": 0.673
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.609,
+          "platt": 0.609,
+          "isotonic": 0.608,
+          "histBinning": 0.591,
+          "hacPlatt": 0.72,
+          "hacGate": 0.721
+        },
+        "verbalized": {
+          "uncalibrated": 0.685,
+          "platt": 0.685,
+          "isotonic": 0.685,
+          "histBinning": 0.656,
+          "hacPlatt": 0.742,
+          "hacGate": 0.724
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.608,
+          "platt": 0.608,
+          "isotonic": 0.609,
+          "histBinning": 0.602,
+          "hacPlatt": 0.708,
+          "hacGate": 0.71
+        },
+        "verbalized": {
+          "uncalibrated": 0.724,
+          "platt": 0.724,
+          "isotonic": 0.718,
+          "histBinning": 0.639,
+          "hacPlatt": 0.76,
+          "hacGate": 0.754
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.732,
+          "platt": 0.732,
+          "isotonic": 0.728,
+          "histBinning": 0.707,
+          "hacPlatt": 0.744,
+          "hacGate": 0.745
+        },
+        "verbalized": {
+          "uncalibrated": 0.613,
+          "platt": 0.613,
+          "isotonic": 0.621,
+          "histBinning": 0.614,
+          "hacPlatt": 0.684,
+          "hacGate": 0.678
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.733,
+          "platt": 0.733,
+          "isotonic": 0.734,
+          "histBinning": 0.721,
+          "hacPlatt": 0.763,
+          "hacGate": 0.766
+        },
+        "verbalized": {
+          "uncalibrated": 0.598,
+          "platt": 0.598,
+          "isotonic": 0.609,
+          "histBinning": 0.609,
+          "hacPlatt": 0.714,
+          "hacGate": 0.708
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.673,
+          "platt": 0.673,
+          "isotonic": 0.669,
+          "histBinning": 0.675,
+          "hacPlatt": 0.694,
+          "hacGate": 0.699
+        },
+        "verbalized": {
+          "uncalibrated": 0.655,
+          "platt": 0.655,
+          "isotonic": 0.66,
+          "histBinning": 0.647,
+          "hacPlatt": 0.685,
+          "hacGate": 0.663
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.726,
+          "platt": 0.726,
+          "isotonic": 0.719,
+          "histBinning": 0.712,
+          "hacPlatt": 0.733,
+          "hacGate": 0.734
+        },
+        "verbalized": {
+          "uncalibrated": 0.618,
+          "platt": 0.618,
+          "isotonic": 0.639,
+          "histBinning": 0.637,
+          "hacPlatt": 0.679,
+          "hacGate": 0.681
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.659,
+          "platt": 0.659,
+          "isotonic": 0.649,
+          "histBinning": 0.597,
+          "hacPlatt": 0.655,
+          "hacGate": 0.655
+        },
+        "verbalized": {
+          "uncalibrated": 0.608,
+          "platt": 0.608,
+          "isotonic": 0.608,
+          "histBinning": 0.608,
+          "hacPlatt": 0.688,
+          "hacGate": 0.688
+        }
+      }
+    ],
+    "vqamed": [
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.567,
+          "platt": 0.567,
+          "isotonic": 0.567,
+          "histBinning": 0.564,
+          "hacPlatt": 0.498,
+          "hacGate": 0.498
+        },
+        "verbalized": {
+          "uncalibrated": 0.549,
+          "platt": 0.549,
+          "isotonic": 0.56,
+          "histBinning": 0.511,
+          "hacPlatt": 0.557,
+          "hacGate": 0.486
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.549,
+          "platt": 0.549,
+          "isotonic": 0.516,
+          "histBinning": 0.497,
+          "hacPlatt": 0.786,
+          "hacGate": 0.771
+        },
+        "verbalized": {
+          "uncalibrated": 0.518,
+          "platt": 0.518,
+          "isotonic": 0.43,
+          "histBinning": 0.342,
+          "hacPlatt": 0.78,
+          "hacGate": 0.773
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.5,
+          "platt": 0.5,
+          "isotonic": 0.5,
+          "histBinning": 0.5,
+          "hacPlatt": 0.422,
+          "hacGate": 0.422
+        },
+        "verbalized": {
+          "uncalibrated": 0.607,
+          "platt": 0.607,
+          "isotonic": 0.561,
+          "histBinning": 0.402,
+          "hacPlatt": 0.647,
+          "hacGate": 0.633
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.739,
+          "platt": 0.739,
+          "isotonic": 0.756,
+          "histBinning": 0.799,
+          "hacPlatt": 0.733,
+          "hacGate": 0.733
+        },
+        "verbalized": {
+          "uncalibrated": 0.587,
+          "platt": 0.587,
+          "isotonic": 0.524,
+          "histBinning": 0.547,
+          "hacPlatt": 0.587,
+          "hacGate": 0.574
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.762,
+          "platt": 0.762,
+          "isotonic": 0.725,
+          "histBinning": 0.653,
+          "hacPlatt": 0.793,
+          "hacGate": 0.793
+        },
+        "verbalized": {
+          "uncalibrated": 0.491,
+          "platt": 0.491,
+          "isotonic": 0.5,
+          "histBinning": 0.509,
+          "hacPlatt": 0.641,
+          "hacGate": 0.623
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.463,
+          "platt": 0.463,
+          "isotonic": 0.444,
+          "histBinning": 0.587,
+          "hacPlatt": 0.423,
+          "hacGate": 0.463
+        },
+        "verbalized": {
+          "uncalibrated": 0.791,
+          "platt": 0.791,
+          "isotonic": 0.777,
+          "histBinning": 0.736,
+          "hacPlatt": 0.818,
+          "hacGate": 0.818
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.556,
+          "platt": 0.556,
+          "isotonic": 0.56,
+          "histBinning": 0.53,
+          "hacPlatt": 0.524,
+          "hacGate": 0.559
+        },
+        "verbalized": {
+          "uncalibrated": 0.565,
+          "platt": 0.565,
+          "isotonic": 0.507,
+          "histBinning": 0.471,
+          "hacPlatt": 0.631,
+          "hacGate": 0.637
+        }
+      },
+      {
+        "type": "Closed",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.569,
+          "platt": 0.569,
+          "isotonic": 0.481,
+          "histBinning": 0.518,
+          "hacPlatt": 0.461,
+          "hacGate": 0.571
+        },
+        "verbalized": {
+          "uncalibrated": 0.525,
+          "platt": 0.525,
+          "isotonic": 0.536,
+          "histBinning": 0.525,
+          "hacPlatt": 0.431,
+          "hacGate": 0.458
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-2B",
+        "sampling": {
+          "uncalibrated": 0.704,
+          "platt": 0.704,
+          "isotonic": 0.693,
+          "histBinning": 0.671,
+          "hacPlatt": 0.688,
+          "hacGate": 0.689
+        },
+        "verbalized": {
+          "uncalibrated": 0.577,
+          "platt": 0.577,
+          "isotonic": 0.577,
+          "histBinning": 0.554,
+          "hacPlatt": 0.696,
+          "hacGate": 0.696
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-8B",
+        "sampling": {
+          "uncalibrated": 0.657,
+          "platt": 0.657,
+          "isotonic": 0.657,
+          "histBinning": 0.65,
+          "hacPlatt": 0.76,
+          "hacGate": 0.759
+        },
+        "verbalized": {
+          "uncalibrated": 0.737,
+          "platt": 0.737,
+          "isotonic": 0.737,
+          "histBinning": 0.675,
+          "hacPlatt": 0.793,
+          "hacGate": 0.768
+        }
+      },
+      {
+        "type": "Open",
+        "model": "Qwen3-VL-32B",
+        "sampling": {
+          "uncalibrated": 0.704,
+          "platt": 0.704,
+          "isotonic": 0.702,
+          "histBinning": 0.689,
+          "hacPlatt": 0.784,
+          "hacGate": 0.784
+        },
+        "verbalized": {
+          "uncalibrated": 0.675,
+          "platt": 0.675,
+          "isotonic": 0.69,
+          "histBinning": 0.677,
+          "hacPlatt": 0.736,
+          "hacGate": 0.741
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-2B",
+        "sampling": {
+          "uncalibrated": 0.812,
+          "platt": 0.812,
+          "isotonic": 0.804,
+          "histBinning": 0.798,
+          "hacPlatt": 0.818,
+          "hacGate": 0.821
+        },
+        "verbalized": {
+          "uncalibrated": 0.447,
+          "platt": 0.447,
+          "isotonic": 0.532,
+          "histBinning": 0.528,
+          "hacPlatt": 0.762,
+          "hacGate": 0.753
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-8B",
+        "sampling": {
+          "uncalibrated": 0.801,
+          "platt": 0.801,
+          "isotonic": 0.801,
+          "histBinning": 0.785,
+          "hacPlatt": 0.821,
+          "hacGate": 0.825
+        },
+        "verbalized": {
+          "uncalibrated": 0.633,
+          "platt": 0.633,
+          "isotonic": 0.635,
+          "histBinning": 0.635,
+          "hacPlatt": 0.757,
+          "hacGate": 0.76
+        }
+      },
+      {
+        "type": "Open",
+        "model": "InternVL3-38B",
+        "sampling": {
+          "uncalibrated": 0.68,
+          "platt": 0.68,
+          "isotonic": 0.676,
+          "histBinning": 0.647,
+          "hacPlatt": 0.751,
+          "hacGate": 0.752
+        },
+        "verbalized": {
+          "uncalibrated": 0.629,
+          "platt": 0.629,
+          "isotonic": 0.677,
+          "histBinning": 0.668,
+          "hacPlatt": 0.696,
+          "hacGate": 0.72
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-7B",
+        "sampling": {
+          "uncalibrated": 0.625,
+          "platt": 0.625,
+          "isotonic": 0.654,
+          "histBinning": 0.688,
+          "hacPlatt": 0.648,
+          "hacGate": 0.625
+        },
+        "verbalized": {
+          "uncalibrated": 0.565,
+          "platt": 0.565,
+          "isotonic": 0.55,
+          "histBinning": 0.565,
+          "hacPlatt": 0.675,
+          "hacGate": 0.678
+        }
+      },
+      {
+        "type": "Open",
+        "model": "LLaVA-NeXT-34B",
+        "sampling": {
+          "uncalibrated": 0.607,
+          "platt": 0.607,
+          "isotonic": 0.588,
+          "histBinning": 0.553,
+          "hacPlatt": 0.659,
+          "hacGate": 0.633
+        },
+        "verbalized": {
+          "uncalibrated": 0.606,
+          "platt": 0.606,
+          "isotonic": 0.606,
+          "histBinning": 0.606,
+          "hacPlatt": 0.719,
+          "hacGate": 0.725
+        }
+      }
+    ]
+  },
+  "hacParams": {
+    "sampling": {
+      "Closed": [
+        {
+          "model": "Qwen3-VL-2B",
+          "a": 4.47,
+          "b": -0.49,
+          "d": -3.12
+        },
+        {
+          "model": "Qwen3-VL-8B",
+          "a": 4.62,
+          "b": -0.6,
+          "d": -3.21
+        },
+        {
+          "model": "Qwen3-VL-32B",
+          "a": 3.26,
+          "b": -0.48,
+          "d": -1.9
+        },
+        {
+          "model": "InternVL3-2B",
+          "a": 3.4,
+          "b": -0.48,
+          "d": -1.78
+        },
+        {
+          "model": "InternVL3-8B",
+          "a": 3.73,
+          "b": -0.13,
+          "d": -2.0
+        },
+        {
+          "model": "InternVL3-38B",
+          "a": 3.28,
+          "b": -0.07,
+          "d": -1.42
+        },
+        {
+          "model": "LLaVA-NeXT-7B",
+          "a": 2.5,
+          "b": -0.04,
+          "d": -1.28
+        },
+        {
+          "model": "LLaVA-NeXT-34B",
+          "a": 2.52,
+          "b": -0.08,
+          "d": -1.49
+        }
+      ],
+      "Open": [
+        {
+          "model": "Qwen3-VL-2B",
+          "a": 2.51,
+          "b": -0.49,
+          "d": -1.81
+        },
+        {
+          "model": "Qwen3-VL-8B",
+          "a": 3.34,
+          "b": -0.94,
+          "d": -2.37
+        },
+        {
+          "model": "Qwen3-VL-32B",
+          "a": 3.51,
+          "b": -1.0,
+          "d": -2.44
+        },
+        {
+          "model": "InternVL3-2B",
+          "a": 3.7,
+          "b": -0.58,
+          "d": -2.02
+        },
+        {
+          "model": "InternVL3-8B",
+          "a": 2.65,
+          "b": -0.7,
+          "d": -1.15
+        },
+        {
+          "model": "InternVL3-38B",
+          "a": 3.48,
+          "b": -0.5,
+          "d": -2.15
+        },
+        {
+          "model": "LLaVA-NeXT-7B",
+          "a": 2.02,
+          "b": -0.52,
+          "d": -1.12
+        },
+        {
+          "model": "LLaVA-NeXT-34B",
+          "a": 2.13,
+          "b": -0.33,
+          "d": -1.6
+        }
+      ]
+    },
+    "verbalized": {
+      "Closed": [
+        {
+          "model": "Qwen3-VL-2B",
+          "a": 7.32,
+          "b": -0.67,
+          "d": -5.71
+        },
+        {
+          "model": "Qwen3-VL-8B",
+          "a": 4.95,
+          "b": -0.2,
+          "d": -3.43
+        },
+        {
+          "model": "Qwen3-VL-32B",
+          "a": 9.55,
+          "b": -0.4,
+          "d": -7.61
+        },
+        {
+          "model": "InternVL3-2B",
+          "a": 7.44,
+          "b": -0.63,
+          "d": -5.52
+        },
+        {
+          "model": "InternVL3-8B",
+          "a": 11.1,
+          "b": -0.17,
+          "d": -9.22
+        },
+        {
+          "model": "InternVL3-38B",
+          "a": 12.5,
+          "b": -0.23,
+          "d": -10.2
+        },
+        {
+          "model": "LLaVA-NeXT-7B",
+          "a": 0.25,
+          "b": -0.06,
+          "d": 0.21
+        },
+        {
+          "model": "LLaVA-NeXT-34B",
+          "a": 2.62,
+          "b": -0.18,
+          "d": -1.59
+        }
+      ],
+      "Open": [
+        {
+          "model": "Qwen3-VL-2B",
+          "a": 2.43,
+          "b": -0.76,
+          "d": -1.64
+        },
+        {
+          "model": "Qwen3-VL-8B",
+          "a": 12.9,
+          "b": -0.79,
+          "d": -11.3
+        },
+        {
+          "model": "Qwen3-VL-32B",
+          "a": 12.0,
+          "b": -0.87,
+          "d": -10.3
+        },
+        {
+          "model": "InternVL3-2B",
+          "a": 1.83,
+          "b": -0.94,
+          "d": -0.21
+        },
+        {
+          "model": "InternVL3-8B",
+          "a": 10.5,
+          "b": -0.84,
+          "d": -8.62
+        },
+        {
+          "model": "InternVL3-38B",
+          "a": 12.9,
+          "b": -0.55,
+          "d": -11.1
+        },
+        {
+          "model": "LLaVA-NeXT-7B",
+          "a": 1.96,
+          "b": -0.69,
+          "d": -1.34
+        },
+        {
+          "model": "LLaVA-NeXT-34B",
+          "a": 2.21,
+          "b": -0.85,
+          "d": -1.32
+        }
+      ]
+    }
+  },
+  "workedExample": [
+    {
+      "id": 1,
+      "rawConf": 1.0,
+      "correct": false,
+      "vase": 0.7,
+      "platt": 0.78,
+      "hac": 0.79
+    },
+    {
+      "id": 2,
+      "rawConf": 0.95,
+      "correct": true,
+      "vase": 0.0,
+      "platt": 0.56,
+      "hac": 0.77
+    },
+    {
+      "id": 3,
+      "rawConf": 0.95,
+      "correct": true,
+      "vase": 0.5,
+      "platt": 0.56,
+      "hac": 0.68
+    },
+    {
+      "id": 4,
+      "rawConf": 0.95,
+      "correct": false,
+      "vase": 2.2,
+      "platt": 0.56,
+      "hac": 0.36
+    },
+    {
+      "id": 5,
+      "rawConf": 0.9,
+      "correct": true,
+      "vase": 2.6,
+      "platt": 0.31,
+      "hac": 0.16
+    },
+    {
+      "id": 6,
+      "rawConf": 0.9,
+      "correct": false,
+      "vase": 2.0,
+      "platt": 0.31,
+      "hac": 0.23
+    },
+    {
+      "id": 7,
+      "rawConf": 0.85,
+      "correct": true,
+      "vase": 1.1,
+      "platt": 0.14,
+      "hac": 0.24
+    },
+    {
+      "id": 8,
+      "rawConf": 0.85,
+      "correct": false,
+      "vase": 2.4,
+      "platt": 0.14,
+      "hac": 0.1
+    }
+  ]
+}
